@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Equal-leaf collisions for Colless-like tree indices
+  description: >-
+    For fully symmetric rooted trees with internal degrees 2, 3 and 4, distinct
+    level words with equal leaf count and equal additive size exist exactly
+    when f(3) - 2f(2) and f(4) - 3f(2) are linearly dependent over the rationals.
+    The weights are real and the words can be chosen with the same length.
+    A separate tree construction proves failure of soundness for natural and
+    integer weights, a result previously obtained by Keita Baba.
+  authors: ["Devin Liu"]
+  responsible_maintainers: ["Devin Liu"]
+  license: Apache-2.0
+sources:
+  - title: Equal-leaf collisions for Colless-like tree indices
+    type: other
+    authors: ["Devin Liu"]
+    location: Companion note, Theorem 1 and Section 3, 22 December 2026
+    relationship: formalizes
+    note: The repository README also gives the argument and identification with level words.
+  - title: Sound Colless-like balance indices for multifurcating trees
+    authors: ["Arnau Mir", "Lucía Rotger", "Francesc Rosselló"]
+    type: paper
+    id: https://doi.org/10.1371/journal.pone.0203401
+    relationship: adapts
+    location: Definitions 4 and 9, Lemmas 10, 14 and 15, proof of Proposition 16 and Conclusions
+    note: The last-degree argument recovers a word from the internal degree counts.
+  - title: No natural-number weight makes the Colless-like tree index sound
+    authors: ["Keita Baba"]
+    type: other
+    id: https://github.com/kei825/open-questions-2026/tree/d40fc3a3ac538e08e1bc31cf45b5d1204a2c34c8/biology/colless-like-index
+    relationship: independently-proves
+    note: Prior integer and rational obstruction. Our integer proof was developed separately. The classification came after identifying this prior work.
+related_formalizations:
+  - id: https://github.com/kei825/open-questions-2026/blob/d40fc3a3ac538e08e1bc31cf45b5d1204a2c34c8/biology/colless-like-index/CollessLikeIndex.lean
+    relationship: independent
+    note: This development uses separate definitions and proof code. Baba proves the natural and rational results using degrees 2, 3, 4 and 6.
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C05"]
+status:
+  scope: Real-weight classification for level words and failure of soundness for integer and natural weights on trees.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Colless.classification
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Colless.same_depth
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Colless.collision
+      file: Counting.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Colless.unsound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Colless.unsound_nat
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-5"]
+      tool_setup: Initial proof for integer weights and a separate mathematical check.
+    - method: agent
+      models: ["OpenAI Codex"]
+      tool_setup: Prior work comparison, real-weight extension, Lean development, verification, exposition and review.
+fidelity:
+  divergences: >-
+    Level words encode unordered fully symmetric trees. The general tree score uses
+    indexed child tuples of integer sizes. Only vanishing on constant tuples is assumed.
+    The real-weight theorem concerns words at equal product, not arbitrary real-weight soundness.
+review:
+  status: agent-reviewed
+  notes: Separate AI review of the mathematical argument and Lean statements. No human peer review claimed.
